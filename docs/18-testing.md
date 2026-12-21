@@ -52,3 +52,7 @@ External guidance reviewed: 2026-10-28 where listed in the [source register](sou
 ## Operational cross-check
 
 For hosted release tests, use [exact-version release evidence](../planning/release-evidence-template.md) and [operational failure modes](25-operational-failure-modes.md). Include missing-required-secret denial, unavailable scan reports, known-file authorized/denied pairs and selected integration failure recovery. Missing/skipped/unreachable checks never become zero findings or a pass.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](28-browser-and-security-ci.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

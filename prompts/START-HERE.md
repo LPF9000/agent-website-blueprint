@@ -13,3 +13,5 @@ If you want to modify this blueprint rather than build a website, say that expli
 ## See a concrete local example
 
 The [worked walkthrough](../examples/worked-static-site/README.md) shows filled project records, a reproducible small artifact and executed local HTTP checks. It requires only Python and does not create cloud resources. Its evidence is deliberately limited to what ran.
+
+For a commercial application, include the [operations profile](../docs/26-release-engineering.md) from the start. Use [security watcher prompt](security-watcher.md) to establish ongoing explicitly authorized remediation, not just alerts.

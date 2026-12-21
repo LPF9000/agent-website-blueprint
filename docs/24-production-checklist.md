@@ -63,3 +63,7 @@ External guidance reviewed: 2026-10-28 where listed in the [source register](sou
 ## Operational cross-check
 
 - [ ] [Operational failure-mode gates](25-operational-failure-modes.md) reviewed: exact preview SHA/configuration, environment parity, active webhook receivers, payment/entitlement/email recovery, known-file access across ingress, Access identity types, publication boundary and missing-report failures. Mark unselected modules N/A with a reason; link [release evidence](../planning/release-evidence-template.md).
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](29-commercial-readiness.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

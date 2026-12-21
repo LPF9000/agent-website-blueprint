@@ -11,7 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ['Purpose','When needed','Prerequisites','Recommended implementation','Setup','Security considerations','Free-tier limitations','Verification','Troubleshooting','Official documentation']
-GUIDES = ['getting-started','website-planning','architecture-selection','github-setup','cloudflare-setup','domain-and-dns','frontend-development','database-options','supabase-setup','authentication','admin-dashboard','api-development','content-management','seo','accessibility','performance','security','testing','deployment','monitoring','maintenance','backup-and-recovery','cost-management','production-checklist','operational-failure-modes']
+GUIDES = ['getting-started','website-planning','architecture-selection','github-setup','cloudflare-setup','domain-and-dns','frontend-development','database-options','supabase-setup','authentication','admin-dashboard','api-development','content-management','seo','accessibility','performance','security','testing','deployment','monitoring','maintenance','backup-and-recovery','cost-management','production-checklist','operational-failure-modes','release-engineering','environment-isolation','browser-and-security-ci','commercial-readiness']
 
 class UniqueLoader(yaml.SafeLoader):
     pass
@@ -64,12 +64,29 @@ def workflow_errors(data,path):
     if 'jobs' not in data or 'on' not in data:return [f'{path}: missing workflow on/jobs']
     if data.get('permissions') != {'contents':'read'}:errors.append(f'{path}: expected contents: read only')
     events=data['on']
-    if isinstance(events,dict) and 'pull_request_target' in events:errors.append(f'{path}: unsafe PR event')
+    metadata = str(path)=='automation/workflows/dependabot-auto-merge.yml'
+    if isinstance(events,dict) and 'pull_request_target' in events and not metadata:errors.append(f'{path}: unsafe PR event')
+    if metadata and (not isinstance(events,dict) or set(events)!= {'pull_request_target'}):
+        errors.append(f'{path}: metadata-only event required')
+    max_timeout = {'automation/workflows/application-ci.yml':20,'automation/workflows/browser-regressions.yml':20,'automation/workflows/daily-security.yml':25,'automation/workflows/weekly-zap.yml':20}.get(str(path),15)
     for job in data['jobs'].values():
-        if not isinstance(job.get('timeout-minutes'),int) or not 1<=job['timeout-minutes']<=15:errors.append(f'{path}: job timeout required, maximum 15')
-        if job.get('permissions') and job['permissions'] != {'contents':'read'}:errors.append(f'{path}: job permissions expanded')
+        if not isinstance(job.get('timeout-minutes'),int) or not 1<=job['timeout-minutes']<=max_timeout:errors.append(f'{path}: job timeout required, maximum {max_timeout}')
+        if metadata:
+            if job.get('permissions') != {'contents':'write','pull-requests':'write'}:errors.append(f'{path}: invalid metadata permissions')
+            gate=job.get('if','')
+            for required in ["github.actor == 'dependabot[bot]'","github.event.pull_request.user.login == 'dependabot[bot]'","github.event.pull_request.head.repo.full_name == github.repository","github.repository == vars.EXPECTED_AUTO_MERGE_REPOSITORY","vars.ENABLE_DEPENDABOT_AUTO_MERGE == 'true'","vars.AUTO_MERGE_ALL_GATES_ALWAYS_RUN == 'true'"]:
+                if required not in gate:errors.append(f'{path}: metadata trust/opt-in gate missing')
+            if len(job.get('steps',[]))!=2:errors.append(f'{path}: metadata workflow must have exactly two reviewed steps')
+        elif job.get('permissions') and job['permissions'] != {'contents':'read'}:errors.append(f'{path}: job permissions expanded')
         for step in job.get('steps',[]):
             use=step.get('uses','')
+            if metadata:
+                run=step.get('run','')
+                if use and not use.startswith('dependabot/fetch-metadata@'):errors.append(f'{path}: unexpected metadata action')
+                if run and (not all(x in run for x in ['--match-head-commit "$HEAD"','--auto --squash','rules/branches/main','pulls/$PR/files','set -euo pipefail']) or '${{' in run or re.search(r'\b(?:git|npm|npx|curl|wget|bash|eval|source)\s',run)):
+                    errors.append(f'{path}: unsafe metadata command')
+            if 'action-send-mail@' in use and (step.get('if')!="failure() && !cancelled() && vars.ENABLE_FAILURE_SMTP == 'true'" or metadata):
+                errors.append(f'{path}: mail must remain failure-only and opt-in')
             if use and not use.startswith('./') and not re.fullmatch(r'[\w.-]+/[\w./-]+@[0-9a-f]{40}',use):errors.append(f'{path}: action not full-SHA pinned')
             if use.startswith('actions/checkout@') and step.get('with',{}).get('persist-credentials') is not False:errors.append(f'{path}: checkout must not persist credentials')
             if 'upload-artifact@' in use and not 1<=step.get('with',{}).get('retention-days',0)<=7:errors.append(f'{path}: artifact retention must be 1..7')
@@ -94,16 +111,18 @@ def ref_errors(data):
 def run(root=ROOT):
     errors=[]; counts=Counter()
     required=['README.md','AGENTS.md','LICENSE','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md','.gitignore','.env.example']
-    required+=['prompts/'+n+'.md' for n in ['START-HERE','website-builder','resume-project','security-auditor','deployment-reviewer','maintenance-agent']]
-    required+=['planning/'+n+'-template.md' for n in ['requirements','roadmap','progress','decision-log','architecture','handoff','deployment']]
+    required+=['prompts/'+n+'.md' for n in ['START-HERE','website-builder','resume-project','security-auditor','deployment-reviewer','maintenance-agent','security-watcher']]
+    required+=['planning/'+n+'-template.md' for n in ['requirements','roadmap','progress','decision-log','architecture','handoff','deployment','release-policy']]
     required+=['docs/'+f'{i:02}-{slug}.md' for i,slug in enumerate(GUIDES,1)]
     required+=['security/'+n+'.md' for n in ['security-baseline','threat-model-template','authentication-security','api-security','cloudflare-security','database-security','dependency-security','incident-response','security-audit-checklist']]
-    required+=['automation/'+n+'.md' for n in ['daily-checks','weekly-checks','monthly-checks','dependency-updates','uptime-monitoring']]
+    required+=['automation/'+n+'.md' for n in ['daily-checks','weekly-checks','monthly-checks','dependency-updates','uptime-monitoring','security-watcher']]
     required+=['examples/'+n+'/README.md' for n in ['static-website','business-website','product-catalog','events-calendar','authenticated-app','admin-api']]
     required+=['templates/'+n+'/README.md' for n in ['environment','github','cloudflare','supabase','api','security']]
+    required+=['automation/workflows/'+n+'.yml' for n in ['application-ci','browser-regressions','daily-security','security-source','weekly-zap','dependabot-auto-merge']]
+    required+=['templates/security/npm-advisories/'+n for n in ['package.json','package-lock.json','publishers.json','reviewed-ranges.json','scan.mjs','scan.test.mjs','README.md']]
     for name in required:
         if not (root/name).is_file():errors.append('Missing required file '+name)
-    paths=[p for p in root.rglob('*') if p.is_file() and not any(x in p.relative_to(root).parts for x in ('.git','__pycache__','.venv','dist'))]
+    paths=[p for p in root.rglob('*') if p.is_file() and not any(x in p.relative_to(root).parts for x in ('.git','__pycache__','.venv','dist','node_modules'))]
     for p in paths:
         rel=str(p.relative_to(root));counts['files']+=1
         try:text=p.read_text()

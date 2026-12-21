@@ -17,3 +17,5 @@ Use exact states from AGENTS.md. Record commands, date, commit, environment, res
 ## Current-source retrieval gate
 
 Before version-sensitive implementation, read [source freshness](../docs/source-freshness.md) and [official source register](../docs/sources.md); use [sources.json](../docs/sources.json) to find topic URLs, indexes and changelogs. Match documentation to installed versions, check current security advisories and limits, and record source/date/version plus actual verification in project decisions. A successful URL fetch is not a reviewed instruction, and a reviewed instruction is not a tested integration. Never assume dated guidance is current.
+
+For commercial profiles, inspect .project/release-policy.md, required check identities, [environment isolation](../docs/27-environment-isolation.md), [CI coverage/cost](../docs/28-browser-and-security-ci.md) and [commercial launch evidence](../docs/29-commercial-readiness.md). Check the current [watcher](../automation/security-watcher.md) and scheduled-run health as applicable; never infer permission from prior merges or claim unexecuted checks passed. Verify exact-head review and deployment evidence.

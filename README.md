@@ -24,7 +24,7 @@ For the next session, use [resume-project.md](prompts/resume-project.md). For a 
 | Agent rules, task states and evidence | [AGENTS.md](AGENTS.md) |
 | Build, resume, security, deployment and maintenance prompts | [Prompt entry point](prompts/START-HERE.md) |
 | Requirements, roadmap, decisions and handoff records | [Planning templates](planning/README.md) |
-| Frameworks, Cloudflare, optional data/auth/admin, SEO, accessibility and operations | [25 implementation guides](docs/README.md) |
+| Frameworks, Cloudflare, optional data/auth/admin, SEO, accessibility and operations | [29 implementation guides](docs/README.md) |
 | Applicable controls and release review | [Security baseline](security/security-baseline.md), [production checklist](docs/24-production-checklist.md) |
 | Configuration, contracts and small architecture recipes | [Templates](templates/README.md), [examples](examples/README.md) |
 | Optional daily/weekly checks and monthly human review | [Automation](automation/README.md) |
@@ -35,9 +35,13 @@ Content sites start with Astro, TypeScript, static content and Cloudflare. Accou
 
 Agents must consult current official documentation, compatibility notes and advisories before using version-sensitive instructions. The [source register](docs/sources.md), [machine-readable sources](docs/sources.json) and [retrieval protocol](docs/source-freshness.md) make those checks explicit. Review dates do not guarantee that a source remains current.
 
+## Commercial application profile
+
+For a site with accounts, payments or sensitive customer data, follow [protected releases and GitHub settings](docs/26-release-engineering.md), [isolated local/PR/staging/production environments](docs/27-environment-isolation.md), [reliable low-cost security and browser CI](docs/28-browser-and-security-ci.md), [commercial readiness](docs/29-commercial-readiness.md), and [ongoing security watcher](automation/security-watcher.md). A private commercial repo may justify GitHub Pro for protections. Configure failure-only notifications and explicitly approved narrowly scoped dependency auto-remediation; never grant blanket production access. See [coverage map](docs/operational-profile-coverage.md).
+
 ## Project status
 
-Early-stage documentation release. The [worked example](examples/worked-static-site/README.md) is built and checked over local HTTP. Other examples are architectural recipes; cloud, Auth, database and payment integrations have not been executed by this repository. [Validation report](docs/validation-report.md) records the boundaries.
+Reusable documentation and operational templates, including a commercial application profile. The [worked example](examples/worked-static-site/README.md) is built and checked over local HTTP. Other examples are architectural recipes; cloud, Auth, database and payment integrations have not been executed by this repository. [Validation report](docs/validation-report.md) records the boundaries.
 
 A modest static site may fit free service tiers. Quotas, custom domains and optional integrations can add costs; see [cost management](docs/23-cost-management.md). Generated websites still require their own testing and release approval.
 
@@ -47,6 +51,7 @@ A modest static site may fit free service tiers. Quotas, custom domains and opti
 python -m pip install -r scripts/requirements.txt
 python scripts/validate.py
 python -m unittest discover -s tests -v
+(cd templates/security/npm-advisories && npm ci --ignore-scripts --no-audit --no-fund && npm test)
 ```
 
 These commands validate the blueprint and run its tooling/example tests. Operational workflow templates remain inactive until configured in a generated website.

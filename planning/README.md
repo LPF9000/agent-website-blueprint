@@ -18,3 +18,5 @@ Update triggers and evidence levels are defined in [AGENTS.md](../AGENTS.md). Do
 ## Operational cross-check
 
 Additional optional evidence records: [environment matrix](environment-matrix-template.md) and [release evidence](release-evidence-template.md). Link them from `.project/deployment.md` or keep equivalent sections there; no new state file is mandatory.
+
+For protected releases copy [release policy](release-policy-template.md) to .project/release-policy.md; also use [environment matrix](environment-matrix-template.md) and [release evidence](release-evidence-template.md).

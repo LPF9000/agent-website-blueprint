@@ -54,3 +54,7 @@ External guidance reviewed: 2026-10-28 where listed in the [source register](sou
 ## Operational cross-check
 
 Before changing build/base/runtime settings or testing a protected preview, follow [configuration lifecycle and exact-version checks](25-operational-failure-modes.md). A dashboard save does not prove existing previews changed; record non-secret configuration evidence in the [environment matrix](../planning/environment-matrix-template.md).
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](27-environment-isolation.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

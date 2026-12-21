@@ -30,3 +30,11 @@ Start with [getting started](01-getting-started.md), follow only the modules you
 - [25. Operational failure modes and release evidence](25-operational-failure-modes.md)
 
 Additional references: [optional integrations](integrations.md), [official sources](sources.md), [machine-readable sources](sources.json), [current-source protocol](source-freshness.md), [validation report](validation-report.md).
+
+## Commercial operations profile
+
+- [26. Protected releases and GitHub configuration](26-release-engineering.md)
+- [27. Environment isolation and provider parity](27-environment-isolation.md)
+- [28. Reliable security checks and budgeted browser CI](28-browser-and-security-ci.md)
+- [29. Commercial readiness and recovery](29-commercial-readiness.md)
+- [Operational profile coverage and implementation boundaries](operational-profile-coverage.md)

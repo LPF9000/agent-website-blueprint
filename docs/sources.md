@@ -101,3 +101,24 @@ Source checking is not a scheduled service. The [source-review script](../script
 - [github-issue-forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms): Issue form structure and fields. Reviewed 2026-10-28; consult current instructions on use.
 - [github-releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository): Exact-commit tags and release publication. Reviewed 2026-10-28; consult current instructions on use.
 - [python-local-preview](https://docs.python.org/3/library/http.server.html): Development-only loopback preview; not production hosting. Reviewed 2026-10-28; consult current instructions on use.
+
+## December 2026 operational supplement
+
+Focused official documentation reviewed 2026-12-21 (not integration execution). See machine-readable register for status; the October retrieval report remains historical.
+
+- [Strict rules, required checks, no bypass](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+- [Auto-merge and plan availability](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request)
+- [Failed-run notification choices](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications)
+- [Dependabot notification options](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependabot-notifications)
+- [Actions compute/storage separate limits](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- [Publisher advisory API coverage and pagination](https://docs.github.com/en/rest/security-advisories/repository-advisories)
+- [Metadata-only trusted-base workflow risks](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+- [Preview deployments and isolated resources](https://developers.cloudflare.com/workers/previews/)
+- [Version URLs and production environment distinction](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/preview-urls/)
+- [SMTP options and default test limits](https://supabase.com/docs/guides/auth/auth-smtp)
+- [Backup limitations and restore planning](https://supabase.com/docs/guides/platform/backups)
+- [Test vs live modes and sandbox](https://docs.stripe.com/testing)
+- [Delivery, signature and retries](https://docs.stripe.com/webhooks)
+- [Locked browsers and CI](https://playwright.dev/docs/ci)
+- [Browser image/version compatibility](https://playwright.dev/docs/docker)
+- [Passive baseline scope and exit codes](https://www.zaproxy.org/docs/docker/baseline-scan/)

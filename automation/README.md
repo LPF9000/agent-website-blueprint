@@ -1,22 +1,24 @@
 # Optional operational automation
 
-Nothing in `automation/workflows/` runs here automatically. Only `.github/workflows/blueprint-checks.yml` is active for the blueprint. Enable operational templates in a generated website only after target/configuration review.
+Templates in automation/workflows/ are inactive until copied into a consumer website's .github/workflows/. Only the blueprint integrity workflow runs here. Choose modules after requirements, budget, target and owner authorization; static sites do not need the full application profile.
 
-| Cadence | Included automation | Human or project-specific work |
+| Module | Workflow / guide | Purpose |
 | --- | --- | --- |
-| [Daily](daily-checks.md) | Bounded HTTPS/TLS/header/status/marker/redirect GET checks | Internal configuration/error-log review where not publicly observable |
-| [Weekly](weekly-checks.md) | Health, sitemap/robots and allowlisted internal-link checks; optional configured npm/browser/quality job | Review advisories, update PRs, full header semantics/accessibility and failed runs |
-| [Monthly](monthly-checks.md) | Workflow summary reminder with review checklist | Actual backup/restore, access, RLS, cost, domain and secret-policy reviews |
+| Existing lightweight monitoring | [Daily](daily-checks.md), [weekly](weekly-checks.md), [monthly](monthly-checks.md) | Bounded public health, links/SEO, periodic human review |
+| Application CI | [application-ci.yml](workflows/application-ci.yml) | Required lint/typecheck/tests/build/audit on protected PRs and pushes |
+| Source scan | [security-source.yml](workflows/security-source.yml) | Pinned Semgrep and reviewed local starter rules |
+| Browser suite | [browser-regressions.yml](workflows/browser-regressions.yml) | Local synthetic small matrix, no uploaded artifacts |
+| Daily application security | [daily-security.yml](workflows/daily-security.yml) | Registry + independent publisher checks and tests; optional failure-only email |
+| Weekly passive site security | [weekly-zap.yml](workflows/weekly-zap.yml) | Approved public origin, pinned image, validated report, failure-only optional email |
+| Dependency updates | [configuration and protections](dependency-updates.md) | Optional narrow metadata-only bot auto-merge; no PR code and no bypass |
+| Ongoing remediation | [Security watcher](security-watcher.md) | Scheduled agent checks, patch/PR, explicit standing approval, verify deployment |
 
-## Install only selected modules
+## Installation
 
-1. Copy chosen `.yml` files to the website's `.github/workflows/`. Keep scripts/health.py and scripts/weekly.py with their import relationship.
-2. Copy `templates/environment/monitor.json` to `automation/monitor.json`; review safe paths, set real canonical HTTPS origin, expectations and explicit authorization. The shipped example deliberately refuses to run.
-3. Add repository variables under GitHub **Settings → Secrets and variables → Actions → Variables**: `ENABLE_DAILY_CHECKS`, `ENABLE_WEEKLY_CHECKS`, `ENABLE_MONTHLY_REVIEW` as `true` only for selected templates. These variables are not secrets. Optional weekly npm checks additionally require `ENABLE_NPM_QUALITY=true` and `QUALITY_PREVIEW_URL`.
-4. Inspect runtime compatibility and configure required website package scripts before enabling npm quality. Pin Node with an official full-SHA setup action or selected stable runner/runtime after reviewing current requirements. The template reports versions but cannot know your framework's supported Node version.
-5. Run manually on the default branch, inspect status/summary and deliberately test a harmless failure in preview. Configure [notifications](uptime-monitoring.md). Schedules execute on the default branch, can be delayed/dropped, and public-repo inactivity can disable them.
-6. Review [usage](../docs/23-cost-management.md), owner/response policy and next due date. Workflows have read-only permissions and timeouts; no credentials, artifact uploads, production writes or automatic merges are required.
+- Read [release engineering](../docs/26-release-engineering.md), [environment isolation](../docs/27-environment-isolation.md) and [security/browser CI](../docs/28-browser-and-security-ci.md). Use [GitHub template instructions](../templates/github/README.md) to wire actual scripts, required checks and app dependencies. Copy health/weekly scripts and review automation/monitor.json for existing public monitors; prove safe target authorization. For ZAP copy scripts/zap_summary.py and select an approved HTTPS origin and reviewed official image digest. Use only passive scans; no admin login, active scans or destructive requests.
+- Set selected enable variables; test the workflow on the trusted default branch and capture actual check names. Use ordinary read-only Actions permissions. Only the explicitly approved Dependabot metadata workflow has an isolated write-capable job; it must never execute PR code. No production credentials in CI.
+- Prefer native GitHub failure-only notifications; optional custom SMTP only when requested, using RESEND_API_KEY and FAILURE_MAIL_TO repository secrets, verified FAILURE_MAIL_FROM variable, ENABLE_FAILURE_SMTP=true. Confirm one passing and one controlled failing run; avoid duplicate channels.
+- Respect quotas, no routine uploads, bounded times, cancel redundant PR checks. If a job is unavailable or skipped, explicitly record it; never call missing evidence clean. Use [release policy](../planning/release-policy-template.md) and [release evidence](../planning/release-evidence-template.md).
+- Set up a separate scheduled security watcher with actual scheduling capabilities if authorized; do not claim a watcher exists just because a prompt was copied. Scheduled workflows are sample checks, not continuous uptime or incident response.
 
-Actions are pinned to official checkout v7.0.1 commit verified 2026-10-28. Keep pins reviewed/updated; Dependabot may not update inactive workflow templates outside `.github/workflows/`. No artifacts are uploaded by these templates. If adding reports, use bounded retention (for example seven days), exclude secrets/auth state and do not treat artifacts as backups.
-
-These workflows do not automatically prove a site is secure, restore backups, audit cloud permissions or discover internal configuration errors. See [validation report](../docs/validation-report.md) for what was executed here.
+Review selected workflows and pins against current official docs before enabling. No template can configure account settings, prove a hosted deployment or send email without actual consumer setup.

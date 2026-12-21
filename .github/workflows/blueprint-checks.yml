@@ -12,7 +12,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, official tag verified 2026-10-28
         with:
@@ -23,6 +23,15 @@ jobs:
         run: python3 scripts/validate.py
       - name: Safety and parser regression tests
         run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Supplemental advisory scanner fixture tests
+        working-directory: templates/security/npm-advisories
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
       - name: Summary
         if: always()
         run: |
