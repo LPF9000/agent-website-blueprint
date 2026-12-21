@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_date": "2026-10-28",
+  "review_date": "2026-12-21",
   "note": "Review date is not freshness guarantee or integration execution. Discovery entries are not verified. Resolve installed versions and current advisories before each integration task.",
   "sources": [
     {
@@ -61,7 +61,7 @@
       "url": "https://developers.cloudflare.com/workers/previews/",
       "use_for": "Preview isolation, settings and access",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": ""
     },
@@ -302,7 +302,7 @@
       "url": "https://supabase.com/docs/guides/platform/backups",
       "use_for": "Plan backup behavior and object exclusions",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": ""
     },
@@ -382,7 +382,7 @@
       "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
       "use_for": "Public/private runner, minutes and storage",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": ""
     },
@@ -402,7 +402,7 @@
       "url": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications",
       "use_for": "Actual notification preferences",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": ""
     },
@@ -634,7 +634,7 @@
       "url": "https://docs.stripe.com/webhooks",
       "use_for": "Signature verification and event handling",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": "Reviewed via official Stripe documentation search connector."
     },
@@ -714,7 +714,7 @@
       "url": "https://www.zaproxy.org/docs/docker/baseline-scan/",
       "use_for": "Optional passive scan scope/controls",
       "status": "reviewed",
-      "last_reviewed": "2026-10-28",
+      "last_reviewed": "2026-12-21",
       "integration_executed": false,
       "notes": ""
     },
@@ -797,6 +797,106 @@
       "last_reviewed": "2026-10-28",
       "integration_executed": false,
       "notes": "Documentation reviewed; local HTTP behavior tested only for the worked fixture. GitHub configuration/publication has separate evidence."
+    },
+    {
+      "id": "github-rules-commercial",
+      "topic": "release",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "use_for": "Strict rules, required checks, no bypass",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "github-auto-merge-commercial",
+      "topic": "release",
+      "url": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request",
+      "use_for": "Auto-merge and plan availability",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "github-dependabot-alerts",
+      "topic": "security",
+      "url": "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependabot-notifications",
+      "use_for": "Dependabot notification options",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "github-repo-advisories",
+      "topic": "security",
+      "url": "https://docs.github.com/en/rest/security-advisories/repository-advisories",
+      "use_for": "Publisher advisory API coverage and pagination",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "github-pr-target",
+      "topic": "security",
+      "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target",
+      "use_for": "Metadata-only trusted-base workflow risks",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "cloudflare-version-urls",
+      "topic": "deployment",
+      "url": "https://developers.cloudflare.com/workers/configuration/versions-and-deployments/preview-urls/",
+      "use_for": "Version URLs and production environment distinction",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "supabase-custom-smtp",
+      "topic": "auth",
+      "url": "https://supabase.com/docs/guides/auth/auth-smtp",
+      "use_for": "SMTP options and default test limits",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "stripe-test-environments",
+      "topic": "commerce",
+      "url": "https://docs.stripe.com/testing",
+      "use_for": "Test vs live modes and sandbox",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "playwright-ci-budget",
+      "topic": "testing",
+      "url": "https://playwright.dev/docs/ci",
+      "use_for": "Locked browsers and CI",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "playwright-docker",
+      "topic": "testing",
+      "url": "https://playwright.dev/docs/docker",
+      "use_for": "Browser image/version compatibility",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-21",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
     }
   ]
 }

@@ -16,3 +16,5 @@ Cost: standard public Actions differ from private minutes/storage and paid runne
 Verification: inspect PASS/FAIL per explicit endpoint and actual Actions failure delivery. Troubleshooting: missing configuration/authorization fails closed; review origin/public DNS/TLS/status expectations without dumping env/response bodies. Redirect failure should trigger canonical/rule review, not automatic cross-origin following.
 
 Official guidance: [schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), [TLS/headers](https://developers.cloudflare.com/ssl/), [notifications](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications). Reviewed 2026-10-28; no live target was probed for this blueprint.
+
+For Node commercial applications also configure [daily application security](workflows/daily-security.yml), independent [publisher scanner](../templates/security/npm-advisories/README.md) and [security watcher](security-watcher.md). Prefer native failure-only mail; passing runs remain in Actions, high/critical and scanner failures escalate, lower findings are tracked.

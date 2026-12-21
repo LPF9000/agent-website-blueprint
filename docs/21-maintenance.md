@@ -46,3 +46,7 @@ Unreviewed alerts: assign owner and triage by real exposure, not only scanner co
 [Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) · [GitHub advisories](https://github.com/advisories) · [Cloudflare changelog](https://developers.cloudflare.com/changelog/) · [Supabase changelog](https://supabase.com/changelog)
 
 External guidance reviewed: 2026-10-28 where listed in the [source register](sources.md). Source review is not a live integration test. Recheck current versions, advisories and pricing using the [freshness protocol](source-freshness.md) before implementation.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](26-release-engineering.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

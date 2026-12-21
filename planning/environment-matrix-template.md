@@ -16,3 +16,7 @@ Copy into `.project/deployment.md` or a linked `.project/environments.md`. Recor
 List expected parity and deliberate differences. A dashboard save is not deployment evidence. Before changing a shared base setting identify existing previews, inheritance behavior and safe refresh/update steps. Before retiring preview resources inspect dependent webhooks, test identities and outstanding retries. Record approval and rollback for production-impacting changes.
 
 Use [operational failure modes](../docs/25-operational-failure-modes.md) and [deployment template](deployment-template.md). This is a planning template, not verified environment state.
+
+## Stable staging extension
+
+For callback-based tests, add a fourth column for stable restricted staging: exact staging branch and alias, isolated test project/schema and fixture ownership, test SMTP recipient allowlist and auth redirect list, sandbox-only Stripe credentials/receiver event subscriptions/signing secret, exact receiver path Access exception with signature verification, CI machine identity without customer/admin authority, noindex and version evidence. Distinguish this from disposable PR preview receivers and from production; no production dataset or credential reuse. Record which builds need refresh and which synthetic resources may be cleaned up. See [environment isolation](../docs/27-environment-isolation.md).

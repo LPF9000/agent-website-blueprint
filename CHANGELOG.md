@@ -19,3 +19,10 @@
 - Twenty-four implementation guides, modular architecture recipes, security guidance and integration/cost source register.
 - Opt-in monitoring and maintenance templates, API contracts, least-privilege SQL example, deployment/header configuration examples.
 - Documentation/configuration validator and bounded monitoring-script tests. See [validation report](docs/validation-report.md) for evidence and unverified services.
+
+## 0.3.0 — 2026-12-21
+
+- Add protected commercial release profile with GitHub account/repository configuration, scoped auto-merge, opt-in security watcher, failure-only notifications and documented approval.
+- Separate local/PR/staging/production, isolated test Supabase, Stripe sandbox/lifecycle, actual hosted verification, auth and recovery gates.
+- Add opt-in application CI, browser, source scan, daily publisher scan, passive weekly scan and metadata-only merge workflow templates; include fixtures and report safety tests, no routine uploads.
+- Integrate operational guides, planning evidence, builder/resume/review prompts and source register. Static sites retain the lightweight option.

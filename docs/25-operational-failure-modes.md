@@ -88,3 +88,7 @@ Wrong public configuration: rebuild and inspect non-sensitive host/mode behavior
 - [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [GitHub workflow security](https://docs.github.com/en/actions/reference/security/secure-use).
 
 Reviewed official focused guidance: 2026-10-28 where marked in the [source register](sources.md). Match installed versions using the [freshness protocol](source-freshness.md). No cloud changes, payment/email flow, private-download service or Access integration was executed for this documentation update.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](27-environment-isolation.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

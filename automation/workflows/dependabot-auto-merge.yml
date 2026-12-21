@@ -1,0 +1,61 @@
+# Metadata ONLY. Never check out PR code, execute a PR script or expose secrets.
+# Explicit opt-in after verifying effective strict branch protection and all gates.
+name: Queue approved Dependabot patches
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: approved-dependency-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  queue:
+    if: >-
+      vars.ENABLE_DEPENDABOT_AUTO_MERGE == 'true' &&
+      vars.AUTO_MERGE_ALL_GATES_ALWAYS_RUN == 'true' &&
+      github.repository == vars.EXPECTED_AUTO_MERGE_REPOSITORY &&
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98
+        id: metadata
+      - name: Verify allowlist and effective protection; queue only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          DEPENDENCIES: ${{ steps.metadata.outputs.dependency-names }}
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          ALLOWLIST: ${{ vars.AUTO_MERGE_PATCH_ALLOWLIST }}
+          REQUIRED: ${{ vars.AUTO_MERGE_REQUIRED_CHECKS }}
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]+$ && "$HEAD" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$UPDATE_TYPE" != "version-update:semver-patch" ]]; then exit 0; fi
+          jq -e 'type=="array" and length>0 and all(.[]; type=="string" and length>0)' <<<"$ALLOWLIST" >/dev/null
+          jq -e 'type=="array" and length>0 and all(.[]; type=="string" and length>0)' <<<"$REQUIRED" >/dev/null
+          if ! jq -e --arg n "$DEPENDENCIES" 'index($n)!=null and ($n|contains(",")|not)' <<<"$ALLOWLIST" >/dev/null; then exit 0; fi
+          pr=$(gh api "repos/$REPO/pulls/$PR")
+          jq -e --arg head "$HEAD" --arg repo "$REPO" '.head.sha==$head and .base.ref=="main" and .head.repo.full_name==$repo and .user.login=="dependabot[bot]" and (.draft|not) and .state=="open"' <<<"$pr" >/dev/null
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" | jq -s 'add')
+          jq -e 'length>0 and length<=2 and all(.[]; .status=="modified" and (.filename=="package.json" or .filename=="package-lock.json")) and any(.[]; .filename=="package-lock.json")' <<<"$files" >/dev/null
+          rules=$(gh api "repos/$REPO/rules/branches/main")
+          jq -e --argjson required "$REQUIRED" '
+            (map(.type)) as $types |
+            (["deletion","non_fast_forward","pull_request","required_linear_history","required_status_checks"] - $types | length == 0) and
+            any(.[]; .type=="pull_request" and .parameters.required_review_thread_resolution==true) and
+            any(.[]; .type=="required_status_checks" and .parameters.strict_required_status_checks_policy==true and
+              ($required - [.parameters.required_status_checks[].context] | length==0))
+          ' <<<"$rules" >/dev/null
+          # No force, admin bypass or direct push. GitHub enforces the current rules.
+          gh pr merge "$PR" --repo "$REPO" --auto --squash --match-head-commit "$HEAD"

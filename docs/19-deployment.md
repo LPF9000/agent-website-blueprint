@@ -52,3 +52,7 @@ External guidance reviewed: 2026-10-28 where listed in the [source register](sou
 ## Operational cross-check
 
 Apply [operational failure modes](25-operational-failure-modes.md) before release: resolve preview to the intended SHA/version with bounded polling, verify settings reached that instance, inspect the exact published output, and retire dependent webhook receivers deliberately. Capture [release evidence](../planning/release-evidence-template.md); do not impose health-job timeouts on longer deployment waits without measurement.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](27-environment-isolation.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

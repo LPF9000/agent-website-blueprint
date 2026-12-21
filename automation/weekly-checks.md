@@ -21,3 +21,5 @@ External references reviewed 2026-10-28; runtime browser/Lighthouse/ZAP integrat
 ## Operational cross-check
 
 Required report-producing checks must treat absent/malformed reports and unreachable targets as failed/unavailable, not zero findings. Retain scope, ignored rules and coverage exclusions in summaries. Apply [failure-evidence guidance](../docs/25-operational-failure-modes.md); optional disabled modules remain unverified.
+
+For commercial sites optionally configure the [passive ZAP gate](workflows/weekly-zap.yml) after reviewing its image digest, actual target and report policy. Missing/invalid reports fail; medium/high are blocking by default, no blanket admin suppression; no artifacts or healthy mail by default. See [CI guide](../docs/28-browser-and-security-ci.md).

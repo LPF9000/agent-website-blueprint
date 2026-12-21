@@ -10,3 +10,5 @@ Copy only the selected module into a generated website, then replace names and v
 - [Security](security/README.md): static-only headers, preview indexing and review notes.
 
 Recheck version-specific fields using [source freshness](../docs/source-freshness.md). JSON/YAML parsing is not provider deployment validation; see [validation report](../docs/validation-report.md).
+
+Commercial profile additions: [GitHub workflows and browser setup](github/README.md), [direct publisher advisory scanner](security/npm-advisories/README.md), and [local Semgrep rules](security/semgrep/blueprint.yml). These are opt-in after actual application and target review.

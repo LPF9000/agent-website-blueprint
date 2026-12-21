@@ -1,0 +1,23 @@
+# Optional source scan. Review the pinned CLI and rules against the actual stack.
+name: Source security
+on:
+  pull_request:
+    branches: [main, staging]
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  semgrep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check 'semgrep==1.183.0'
+      - run: semgrep scan --config .semgrep/blueprint.yml --metrics=off --disable-version-check --strict --error

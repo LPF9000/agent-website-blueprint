@@ -47,3 +47,7 @@ No schedule runs: verify workflow is on default branch, schedules enabled, opt-i
 [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) · [Actions notifications](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications) · [Workers observability](https://developers.cloudflare.com/workers/observability/)
 
 External guidance reviewed: 2026-10-28 where listed in the [source register](sources.md). Source review is not a live integration test. Recheck current versions, advisories and pricing using the [freshness protocol](source-freshness.md) before implementation.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](28-browser-and-security-ci.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

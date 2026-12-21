@@ -1,0 +1,14 @@
+# Small starter rules; NOT a replacement for framework-specific SAST.
+rules:
+  - id: javascript-untrusted-html-review
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review HTML injection boundary and verify trusted sanitization.
+    pattern-either:
+      - pattern: $ELEMENT.innerHTML = $VALUE
+      - pattern: $ELEMENT.outerHTML = $VALUE
+  - id: javascript-dynamic-evaluation-review
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Avoid evaluating dynamic JavaScript; review and remove or narrowly justify.
+    pattern: eval(...)

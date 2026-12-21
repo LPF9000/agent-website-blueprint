@@ -14,3 +14,7 @@ Release/date/owner: fill. Intended source SHA: full SHA. Provider artifact/versi
 | Required evidence | Relevant tests/reports exist | Failure/skip/unavailable explicit | Current smoke/log evidence | No missing report counted as pass |
 
 For every entry record pass/fail/skipped/unavailable/N/A-with-reason, date, command/manual procedure, expected/actual outcome and environment/version. A later relevant code/config change invalidates affected evidence. Apply [production checklist](../docs/24-production-checklist.md), [operations guide](../docs/25-operational-failure-modes.md) and AGENTS task states. No live tests have been executed by filling out this template's headings.
+
+## Additional commercial gates
+
+Record current strict rules/branch settings and required checks on the exact SHA; local/browser/hosted matrix and actual provider configuration evidence; passing and controlled failing mail behavior, daily publisher coverage, passive report and storage settings; real sandbox checkout/refund and webhook replay/idempotency; a disposable verified auth/recovery/delete flow; isolated schema/data restoration and recovery metrics. Mark missing real exercise BLOCKED with owner and next action. Use [commercial readiness](../docs/29-commercial-readiness.md).

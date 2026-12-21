@@ -57,3 +57,7 @@ Unexpected bill: inspect per-product usage, preview duplication, build loops, im
 [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) · [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) · [Supabase pricing](https://supabase.com/pricing) · [D1](https://developers.cloudflare.com/d1/platform/pricing/) · [KV](https://developers.cloudflare.com/kv/platform/pricing/) · [R2](https://developers.cloudflare.com/r2/pricing/) · [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Resend](https://resend.com/pricing) · [Stripe fees](https://stripe.com/pricing)
 
 External guidance reviewed: 2026-10-28 where listed in the [source register](sources.md). Source review is not a live integration test. Recheck current versions, advisories and pricing using the [freshness protocol](source-freshness.md) before implementation.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](28-browser-and-security-ci.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

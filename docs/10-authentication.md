@@ -47,3 +47,7 @@ Login loop: inspect cookie domain, HTTPS, redirect allowlist and token refresh i
 [Supabase passwords](https://supabase.com/docs/guides/auth/passwords) · [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls) · [Auth SSR](https://supabase.com/docs/guides/auth/server-side) · [Custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [OWASP sessions](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 
 External guidance reviewed: 2026-10-28 where listed in the [source register](sources.md). Source review is not a live integration test. Recheck current versions, advisories and pricing using the [freshness protocol](source-freshness.md) before implementation.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](29-commercial-readiness.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

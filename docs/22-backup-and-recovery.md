@@ -47,3 +47,7 @@ Empty/missing storage: database dumps contain metadata only. Restore auth fails:
 [Supabase backups](https://supabase.com/docs/guides/platform/backups) · [Supabase CLI](https://supabase.com/docs/reference/cli/introduction) · [D1 export](https://developers.cloudflare.com/d1/best-practices/import-export-data/) · [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) · [R2 docs](https://developers.cloudflare.com/r2/)
 
 External guidance reviewed: 2026-10-28 where listed in the [source register](sources.md). Source review is not a live integration test. Recheck current versions, advisories and pricing using the [freshness protocol](source-freshness.md) before implementation.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](29-commercial-readiness.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

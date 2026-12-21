@@ -53,3 +53,7 @@ External guidance reviewed: 2026-10-28 where listed in the [source register](sou
 ## Operational cross-check
 
 Use the [environment matrix](../planning/environment-matrix-template.md) to track migration history, RLS/grants and intended Auth-template/policy parity. Keep SMTP secrets, callback URLs and all customer data environment-specific; see [operational failure modes](25-operational-failure-modes.md). Shared preview data needs namespaced fixtures and controlled cleanup, not unapproved resets.
+
+## Commercial profile
+
+Apply the current [expanded operational guidance](27-environment-isolation.md) for relevant application features, including the associated verification evidence and explicit blockers. For static sites enable only applicable controls.

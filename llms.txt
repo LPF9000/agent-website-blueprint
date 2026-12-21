@@ -34,3 +34,10 @@
 - [Worked local example](examples/worked-static-site/README.md): Fictional requirements through reproducible local HTTP evidence and handoff; no hosted site.
 - [Roadmap](ROADMAP.md): Current work and verification gaps.
 - [Release policy](docs/releases.md): Versioning, compatibility and evidence boundaries.
+
+- [Protected release engineering](docs/26-release-engineering.md)
+- [Environment isolation](docs/27-environment-isolation.md)
+- [Browser and security CI](docs/28-browser-and-security-ci.md)
+- [Commercial verification](docs/29-commercial-readiness.md)
+- [Security watcher](automation/security-watcher.md)
+- [Operational coverage map](docs/operational-profile-coverage.md)
