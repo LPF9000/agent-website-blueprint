@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- Fail daily and optional weekly npm audits at Low and above; fail direct publisher coverage on every finding or incomplete coverage, independent of green registry output.
+- Expand the configured independent publisher scanner from 6 to 26 feeds, preserve exact reviewed range/patch metadata, deduplicate shared advisories, show fixed versions, and test newly superseding advisories.
+- Strengthen watcher policy: immediate all-severity reporting, validated narrow lockfile-only remediation, separately authorized High/Critical direct/override patches and exact-head protected production verification.
+- Document proactive routine dependency PR repair, Playwright pin alignment, unsupported major compatibility closure and actual auto-merge step evidence with bounded escalation.
+- Keep existing projects opt-in: review new failure-only notification behavior and authorization policy before copying updated files. No migration, deployment, or new production authority is implied.
+
+## 0.3.0 — 2026-12-21
+
+- Add protected commercial release profile with GitHub account/repository configuration, scoped auto-merge, opt-in security watcher, failure-only notifications and documented approval.
+- Separate local/PR/staging/production, isolated test Supabase, Stripe sandbox/lifecycle, actual hosted verification, auth and recovery gates.
+- Add opt-in application CI, browser, source scan, daily publisher scan, passive weekly scan and metadata-only merge workflow templates; include fixtures and report safety tests, no routine uploads.
+- Integrate operational guides, planning evidence, builder/resume/review prompts and source register. Static sites retain the lightweight option.
+
 ## 0.2.0 — 2026-10-28
 
 - Tighten the README around one starting workflow, navigation, current-source retrieval and actual project maturity.
@@ -19,10 +34,3 @@
 - Twenty-four implementation guides, modular architecture recipes, security guidance and integration/cost source register.
 - Opt-in monitoring and maintenance templates, API contracts, least-privilege SQL example, deployment/header configuration examples.
 - Documentation/configuration validator and bounded monitoring-script tests. See [validation report](docs/validation-report.md) for evidence and unverified services.
-
-## 0.3.0 — 2026-12-21
-
-- Add protected commercial release profile with GitHub account/repository configuration, scoped auto-merge, opt-in security watcher, failure-only notifications and documented approval.
-- Separate local/PR/staging/production, isolated test Supabase, Stripe sandbox/lifecycle, actual hosted verification, auth and recovery gates.
-- Add opt-in application CI, browser, source scan, daily publisher scan, passive weekly scan and metadata-only merge workflow templates; include fixtures and report safety tests, no routine uploads.
-- Integrate operational guides, planning evidence, builder/resume/review prompts and source register. Static sites retain the lightweight option.

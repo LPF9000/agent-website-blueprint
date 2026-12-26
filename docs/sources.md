@@ -122,3 +122,9 @@ Focused official documentation reviewed 2026-12-21 (not integration execution). 
 - [Locked browsers and CI](https://playwright.dev/docs/ci)
 - [Browser image/version compatibility](https://playwright.dev/docs/docker)
 - [Passive baseline scope and exit codes](https://www.zaproxy.org/docs/docker/baseline-scan/)
+
+Focused 2026-12-26 supplement:
+
+- [npm audit thresholds and remediation](https://docs.npmjs.com/cli/v11/commands/npm-audit)
+- [Actions workflow and shell exit behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Exact Playwright image/package compatibility](https://playwright.dev/docs/docker)

@@ -19,7 +19,7 @@ Use daily lightweight checks, weekly change review and monthly human operational
 ## Setup
 
 1. Select [daily](../automation/daily-checks.md), [weekly](../automation/weekly-checks.md) and [monthly](../automation/monthly-checks.md) modules appropriate to the site. Document who reviews failed runs and the response window.
-2. Enable Dependabot with only applicable ecosystems. Read advisories/release notes, prioritize exploitable vulnerabilities and test focused updates in preview. Do not blindly auto-merge major or auth/runtime updates.
+2. Enable Dependabot with only applicable ecosystems. Read advisories/release notes, prioritize exploitable vulnerabilities and test focused updates in preview. Do not blindly auto-merge major or auth/runtime updates. Follow [dependency repair](../automation/dependency-updates.md) and [independent security monitoring](../automation/security-watcher.md) for proactive, scoped maintenance and exact-commit verification.
 3. Review content accuracy, broken links, access logs/abuse, performance/accessibility regressions, SEO reports and quota usage. Track findings as roadmap tasks.
 4. Monthly, review permissions, unused integrations, backups and restore evidence, RLS/storage rules, domain renewal, secrets policy, provider pricing and response documentation. Rotate based on compromise/policy/provider needs rather than gratuitous monthly churn.
 5. Re-read current official sources/changelogs before changes. Record versions and dates, and update ADRs when a previously accepted architecture assumption changes.

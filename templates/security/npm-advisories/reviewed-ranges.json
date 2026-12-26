@@ -164,20 +164,20 @@
   {
     "id": "GHSA-w37m-7fhw-fmv9",
     "raw": ">=15, >=16",
-    "patched": "16.0.9, 15.5.8, 15.4.9, 15.3.7, 15.2.7, 15.1.6, 15.0.6, 15.6.0-canary.59, 16.1.0-canary.17",
+    "patched": "16.0.9, 15.5.8, 15.4.9, 15.3.7, 15.2.7, 15.1.10, 15.0.6, 15.6.0-canary.59, 16.1.0-canary.17",
     "range": ">=15.0.0 <16.1.0-canary.17",
-    "reason": "Conservative final fix.",
+    "reason": "Conservative final fix. Publisher now specifies 15.1.10; conservative final bound is unchanged.",
     "source": "https://github.com/vercel/next.js/security/advisories/GHSA-w37m-7fhw-fmv9",
-    "reviewed": "2026-12-21"
+    "reviewed": "2026-12-26"
   },
   {
     "id": "GHSA-mwv6-3258-q52c",
     "raw": ">= 13.3, >= 14, >=15, >=16",
-    "patched": "16.0.9, 15.5.8, 15.4.9, 15.3.7, 15.2.7, 15.1.6, 15.0.6, 14.2.34, 15.6.0-canary.59, 16.1.0-canary.17",
+    "patched": "16.0.9, 15.5.8, 15.4.9, 15.3.7, 15.2.7, 15.1.10, 15.0.6, 14.2.34, 15.6.0-canary.59, 16.1.0-canary.17",
     "range": ">=13.3.0 <16.1.0-canary.17",
-    "reason": "Conservative final fix.",
+    "reason": "Conservative final fix. Publisher now specifies 15.1.10; conservative final bound is unchanged.",
     "source": "https://github.com/vercel/next.js/security/advisories/GHSA-mwv6-3258-q52c",
-    "reviewed": "2026-12-21"
+    "reviewed": "2026-12-26"
   },
   {
     "id": "GHSA-9qr9-h5gf-34mp",
@@ -196,5 +196,41 @@
     "reason": "First affected branch, other row remains separate.",
     "source": "https://github.com/vercel/next.js/security/advisories/GHSA-gp8f-8m3g-qvj9",
     "reviewed": "2026-12-21"
+  },
+  {
+    "id": "GHSA-3jxr-9vmj-r5cp",
+    "raw": ">= 3.0.0, < 5.0.7, >= 2.0.0, < 2.1.2, < 1.1.16",
+    "patched": "5.0.7, 1.1.16, 2.1.2",
+    "range": ">= 3.0.0 <5.0.7 || >=2.0.0 <2.1.2 || <1.1.16",
+    "reason": "Comma-delimited bounds form three alternative affected branches.",
+    "source": "https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-3jxr-9vmj-r5cp",
+    "reviewed": "2026-12-26"
+  },
+  {
+    "id": "GHSA-mh99-v99m-4gvg",
+    "raw": "<1.1.17, >= 2.0.0 < 2.1.3, >= 3.0.0 < 3.0.3, 4.0.0 - 5.0.7",
+    "patched": "5.0.8, 3.0.3, 2.1.3, 1.1.17",
+    "range": "<1.1.17 || >=2.0.0 <2.1.3 || >=3.0.0 <3.0.3 || 4.0.0 - 5.0.7",
+    "reason": "Explicit affected intervals, including a hyphen range.",
+    "source": "https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-mh99-v99m-4gvg",
+    "reviewed": "2026-12-26"
+  },
+  {
+    "id": "GHSA-27v5-c462-wpq7",
+    "raw": ">=8.0.0<=8.3.0",
+    "patched": "8.4.0",
+    "range": ">=8.0.0 <=8.3.0",
+    "reason": "Publisher concatenates the two comparators.",
+    "source": "https://github.com/pillarjs/path-to-regexp/security/advisories/GHSA-27v5-c462-wpq7",
+    "reviewed": "2026-12-26"
+  },
+  {
+    "id": "GHSA-j3q9-mxjg-w52f",
+    "raw": ">=8.0.0",
+    "patched": "8.4.0",
+    "range": ">=8.0.0 <8.4.0",
+    "reason": "Publisher omits upper bound; exact patched release is 8.4.0.",
+    "source": "https://github.com/pillarjs/path-to-regexp/security/advisories/GHSA-j3q9-mxjg-w52f",
+    "reviewed": "2026-12-26"
   }
 ]

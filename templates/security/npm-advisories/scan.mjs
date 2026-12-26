@@ -47,6 +47,10 @@ export function normalizedRange(id, raw, patched, reviewed = []) {
         if (parts.every(s=>semver.valid(s))) return parts.join(' || ');
         const lower=/^>=?\s*v?\d[\w.+-]*$/i, upper=/^<=?\s*v?\d[\w.+-]*$/i;
         if (parts.length===2 && parts.some(s=>lower.test(s)) && parts.some(s=>upper.test(s))) return parts.join(' ');
+        // Mixed standalone bounds can encode multiple intervals. Do not
+        // interpret these as a union of individual comparators.
+        if (parts.some(s=>lower.test(s)) && parts.some(s=>upper.test(s)))
+          throw new Error('Ambiguous comma-delimited bounds: '+id);
         if (parts.every(s=>/^[<>]/.test(s) && semver.validRange(s))) return parts.join(' || ');
         throw new Error('Ambiguous comma-delimited range: '+id);
       }).join(' || ')
@@ -79,7 +83,9 @@ export function match(repo, aliases, advisories, versions, reviewed=[]) {
           if (!semver.valid(version)) throw new Error('Unknown locked version: '+name);
           if (!semver.satisfies(version,range,{includePrerelease:true})) continue;
           const key=a.ghsa_id+':'+name+'@'+version;
-          findings.set(key,{id:a.ghsa_id,package:name,version,severity:a.severity,devOnly:meta.devOnly,url:'https://github.com/'+repo+'/security/advisories/'+a.ghsa_id});
+          const patched=typeof v.patched_versions==='string' && /^[0-9A-Za-z .<>=~^|,;+-]{1,200}$/.test(v.patched_versions)
+            ? v.patched_versions : null;
+          findings.set(key,{id:a.ghsa_id,package:name,version,severity:a.severity,devOnly:meta.devOnly,patched,url:'https://github.com/'+repo+'/security/advisories/'+a.ghsa_id});
         }
       } catch (e) {errors.push(e.message);}
     }
@@ -140,7 +146,18 @@ export async function scan(lock, config, reviewed, options={}) {
     }catch(e){errors.push({repo,error:/^(Publisher HTTP \d{3}|Invalid publisher response|Invalid pagination(?: cursor)?|Pagination limit reached)$/.test(e.message)?e.message:'Publisher feed unavailable'});}
   }
   if(!coverage.length&&!errors.length)errors.push({repo:'configuration',error:'No configured publisher packages found; remove optional module or configure relevant feeds'});
-  return {findings,errors,coverage,blocking:errors.length>0||findings.some(f=>['high','critical','unknown'].includes(f.severity))};
+  // A publisher may publish the same advisory in more than one repository.
+  // Preserve disagreements instead of silently choosing a less severe result.
+  const unique=new Map();
+  for(const finding of findings){
+    const key=finding.id+':'+finding.package+'@'+finding.version;
+    const earlier=unique.get(key);
+    if(earlier && (earlier.severity!==finding.severity || earlier.patched!==finding.patched))
+      errors.push({repo:'configuration',error:'Conflicting publisher metadata: '+finding.id});
+    if(!earlier) unique.set(key,finding);
+  }
+  const matches=[...unique.values()];
+  return {findings:matches,errors,coverage,blocking:errors.length>0||matches.length>0};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
@@ -148,7 +165,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const result=await scan(JSON.parse(fs.readFileSync(process.argv[2]||'package-lock.json','utf8')),settings('./publishers.json'),settings('./reviewed-ranges.json'),{token:process.env.GITHUB_TOKEN||''});
     console.log('Supplemental publisher coverage; not exhaustive. npm audit remains required.');
     for(const c of result.coverage)console.log(c.repo+': '+c.records+' published records; '+c.packages.join(', ')+'; '+(c.complete?'complete':'INCOMPLETE'));
-    for(const f of result.findings)console.log(f.severity.toUpperCase()+' '+f.package+'@'+f.version+' '+(f.devOnly?'build/dev':'potential runtime')+' '+f.id+' '+f.url);
+    for(const f of result.findings)console.log(f.severity.toUpperCase()+' '+f.package+'@'+f.version+' '+(f.devOnly?'build/dev':'potential runtime')+' '+f.id+' '+f.url+'; publisher patched versions: '+(f.patched||'unspecified; review advisory'));
     for(const e of result.errors)console.error(e.repo+': '+e.error);
     console.log(result.findings.length+' matching advisory/package/version combinations.');
     process.exitCode=result.blocking?1:0;

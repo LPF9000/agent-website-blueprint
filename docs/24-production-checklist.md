@@ -28,6 +28,7 @@ Copy the evidence table into the release record. Mark each row pass/fail/N/A wit
 | SEO | Title/description/canonical/social/JSON-LD, sitemap/robots; preview noindex | Public routes indexable, private routes protected, production sitemap |
 | UI and accessibility | Mobile/desktop, keyboard/screen reader, automated checks, content/error/404 states | Representative read-only route smoke |
 | Performance | Representative budget/Lighthouse measurements | Watch production metrics; field data when available |
+| Dependency security (if applicable) | Actual npm audit output/exit, independent publisher/lockfile match, fixes and current-head gate | Recheck production build and advisories; track newly disclosed issues |
 | Operations | Redacted logs, monitor config and tested failure notification | Monitor sees intended hostname and owner confirms delivery |
 | Recovery | Document backup strategy, data/object coverage, isolated restore evidence, rollback | Known-good artifact and schema compatibility confirmed |
 | Cost and access | Selected free/paid quotas, account MFA/least privilege, renewal owner | Usage limits and enabled spending confirmed |
