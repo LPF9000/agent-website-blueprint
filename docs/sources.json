@@ -894,7 +894,27 @@
       "url": "https://playwright.dev/docs/docker",
       "use_for": "Browser image/version compatibility",
       "status": "reviewed",
-      "last_reviewed": "2026-12-21",
+      "last_reviewed": "2026-12-26",
+      "integration_executed": false,
+      "notes": "Reviewed exact package/browser image compatibility; consumer integration not executed."
+    },
+    {
+      "id": "npm-audit-exit",
+      "topic": "security",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-audit",
+      "use_for": "Audit severity thresholds, exit status and safe lockfile-only remediation",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-26",
+      "integration_executed": false,
+      "notes": "Focused documentation review; consumer integration not executed."
+    },
+    {
+      "id": "github-actions-shell",
+      "topic": "automation",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "use_for": "Explicit bash pipefail and workflow exit status",
+      "status": "reviewed",
+      "last_reviewed": "2026-12-26",
       "integration_executed": false,
       "notes": "Focused documentation review; consumer integration not executed."
     }

@@ -5,6 +5,26 @@
     "react/react": {"react": "react", "react-dom": "react-dom", "react-server-dom-webpack": "react-server-dom-webpack", "react-server-dom-turbopack": "react-server-dom-turbopack", "react-server-dom-parcel": "react-server-dom-parcel"},
     "cloudflare/workers-sdk": {"wrangler": "wrangler", "miniflare": "miniflare", "@cloudflare/vite-plugin": "@cloudflare/vite-plugin"},
     "supabase/supabase-js": {"@supabase/supabase-js": "@supabase/supabase-js", "@supabase/auth-js": "@supabase/auth-js", "@supabase/functions-js": "@supabase/functions-js", "@supabase/postgrest-js": "@supabase/postgrest-js", "@supabase/realtime-js": "@supabase/realtime-js", "@supabase/storage-js": "@supabase/storage-js"},
-    "microsoft/playwright": {"playwright": "playwright", "playwright-core": "playwright-core", "@playwright/test": "@playwright/test"}
+    "microsoft/playwright": {"playwright": "playwright", "playwright-core": "playwright-core", "@playwright/test": "@playwright/test"},
+    "isaacs/minimatch": {"minimatch": "minimatch", "@isaacs/nonrecursive-glob-match": "@isaacs/nonrecursive-glob-match"},
+    "isaacs/nonrecursive-glob-match": {"@isaacs/nonrecursive-glob-match": "@isaacs/nonrecursive-glob-match"},
+    "juliangruber/brace-expansion": {"brace-expansion": "brace-expansion"},
+    "websockets/ws": {"ws": "ws"},
+    "npm/node-semver": {"semver": "semver"},
+    "postcss/postcss": {"postcss": "postcss"},
+    "moxystudio/node-cross-spawn": {"cross-spawn": "cross-spawn"},
+    "eslint/eslint": {"eslint": "eslint"},
+    "typescript-eslint/typescript-eslint": {"typescript-eslint": "typescript-eslint", "@typescript-eslint/parser": "@typescript-eslint/parser", "@typescript-eslint/eslint-plugin": "@typescript-eslint/eslint-plugin", "@typescript-eslint/typescript-estree": "@typescript-eslint/typescript-estree", "@typescript-eslint/utils": "@typescript-eslint/utils", "@typescript-eslint/scope-manager": "@typescript-eslint/scope-manager", "@typescript-eslint/visitor-keys": "@typescript-eslint/visitor-keys", "@typescript-eslint/type-utils": "@typescript-eslint/type-utils"},
+    "evanw/esbuild": {"esbuild": "esbuild"},
+    "cloudflare/workerd": {"workerd": "workerd"},
+    "lovell/sharp": {"sharp": "sharp"},
+    "ai/nanoid": {"nanoid": "nanoid"},
+    "ajv-validator/ajv": {"ajv": "ajv"},
+    "colinhacks/zod": {"zod": "zod"},
+    "pillarjs/path-to-regexp": {"path-to-regexp": "path-to-regexp"},
+    "micromatch/picomatch": {"picomatch": "picomatch"},
+    "micromatch/micromatch": {"micromatch": "micromatch"},
+    "mrmlnc/fast-glob": {"fast-glob": "fast-glob"},
+    "parcel-bundler/lightningcss": {"lightningcss": "lightningcss"}
   }
 }

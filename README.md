@@ -37,7 +37,7 @@ Agents must consult current official documentation, compatibility notes and advi
 
 ## Commercial application profile
 
-For a site with accounts, payments or sensitive customer data, follow [protected releases and GitHub settings](docs/26-release-engineering.md), [isolated local/PR/staging/production environments](docs/27-environment-isolation.md), [reliable low-cost security and browser CI](docs/28-browser-and-security-ci.md), [commercial readiness](docs/29-commercial-readiness.md), and [ongoing security watcher](automation/security-watcher.md). A private commercial repo may justify GitHub Pro for protections. Configure failure-only notifications and explicitly approved narrowly scoped dependency auto-remediation; never grant blanket production access. See [coverage map](docs/operational-profile-coverage.md).
+For a site with accounts, payments or sensitive customer data, follow [protected releases and GitHub settings](docs/26-release-engineering.md), [isolated local/PR/staging/production environments](docs/27-environment-isolation.md), [reliable low-cost security and browser CI](docs/28-browser-and-security-ci.md), [commercial readiness](docs/29-commercial-readiness.md), and [ongoing security watcher](automation/security-watcher.md). A private commercial repo may justify GitHub Pro for protections. Configure failure-only notifications, daily all-severity registry and independent publisher advisory checks, and explicitly approved narrowly scoped dependency remediation, including a separate optional routine PR repair policy; never grant blanket production access. See [coverage map](docs/operational-profile-coverage.md).
 
 ## Project status
 

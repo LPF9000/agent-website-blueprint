@@ -35,6 +35,20 @@ class OperationalSafety(unittest.TestCase):
             step['if']='always()'
             self.assertTrue(workflow_errors(data,path))
 
+    def test_all_severity_audits_and_failure_propagation(self):
+        for name in ['daily-security','weekly','application-ci']:
+            data,_=self.load(name)
+            steps=[s for j in data['jobs'].values() for s in j['steps']]
+            audits=[s for s in steps if 'npm audit' in s.get('run','')]
+            self.assertTrue(audits)
+            for audit in audits:
+                self.assertEqual(audit['run'],'npm audit --audit-level=low')
+                self.assertFalse(audit.get('continue-on-error',False))
+            if name=='daily-security':
+                vendor=next(s for s in steps if 'vendor-advisories/scan.mjs' in s.get('run',''))
+                self.assertIn('always()',vendor['if'])
+                self.assertFalse(vendor.get('continue-on-error',False))
+
     def test_passive_report_gates(self):
         target='https://example.com'
         def report(risks):
